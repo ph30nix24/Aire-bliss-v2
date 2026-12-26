@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Palette */
+  --color-obsidian: #111111;
+  --color-charcoal: #1a1a1a;
+  --color-ivory: #e9e1d4;
+  --color-gold: #c8a96b;
+  --color-muted-grey: #8b8984;
+  --color-pure-white: #ffffff;
+
+  /* Semantic Surfaces & Ink */
+  --background: var(--color-obsidian);
+  --surface: var(--color-charcoal);
+  --foreground: var(--color-pure-white);
+  --foreground-editorial: var(--color-ivory);
+  --foreground-muted: var(--color-muted-grey);
+  --accent: var(--color-gold);
+
+  /* Architectural Hairline Borders */
+  --border-subtle: rgba(233, 225, 212, 0.14);
+  --border-strong: rgba(233, 225, 212, 0.28);
+  --border-accent: rgba(200, 169, 107, 0.45);
+
+  /* Layout & Spacing Scale */
+  --container-narrow: 48rem;
+  --container-max: 82.5rem;
+  --container-wide: 90rem;
+  --header-height: 4.75rem;
+  --section-space-sm: clamp(3rem, 5vw, 4.5rem);
+  --section-space-md: clamp(4.5rem, 8vw, 7.5rem);
+  --section-space-lg: clamp(6rem, 11vw, 10rem);
+
+  /* Motion & Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-slow: 480ms;
 }
 
 @theme inline {
+  /* Brand Color Utilities */
+  --color-obsidian: var(--color-obsidian);
+  --color-charcoal: var(--color-charcoal);
+  --color-ivory: var(--color-ivory);
+  --color-gold: var(--color-gold);
+  --color-muted: var(--color-muted-grey);
+  --color-pure-white: var(--color-pure-white);
+
+  /* Semantic Color Utilities */
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-editorial: var(--foreground-editorial);
+  --color-accent: var(--accent);
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Responsive Breakpoints */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 90rem;
+
+  /* Easing */
+  --ease-editorial: var(--ease-editorial);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  a,
+  button {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-editorial);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
